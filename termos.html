@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+   <link rel="stylesheet" href="css/termos_Regras.css">
+</head>
+
+<body>
+    <h1>Login realizado com sucesso!</h1>
+    <p>Bem-vindo ao seu dashboard.</p>
+    <button class="btn" onclick="window.location.href='vendas.html'">Entrar no site</button>
+    <button id="logoutBtn">Sair</button>
+    
+    <!-- Firebase e Auth -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    
+    <script>
+        // Configuração do Firebase (deve ser igual ao auth.js)
+        const firebaseConfig = {
+    apiKey: "AIzaSyAKTwMCe5sUPoZz5jwSYV1WiNmGjGxNxY8",
+    authDomain: "tcciwill.firebaseapp.com",
+    databaseURL: "https://tcciwill-default-rtdb.firebaseio.com",
+    projectId: "tcciwill",
+    storageBucket: "tcciwill.firebasestorage.app",
+    messagingSenderId: "35460029082",
+    appId: "1:35460029082:web:90ae52ac65ff355d8f9d23",
+    measurementId: "G-YHPBHZQJBW"
+  };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        // Botão de logout
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            auth.signOut().then(() => {
+                window.location.href = "index.html";
+            });
+        });
+
+        // Verifica se o usuário está logado, senão redireciona
+        auth.onAuthStateChanged((user) => {
+            if (!user) {
+                window.location.href = "login.html";
+            }
+        });
+    </script>
+    
+</body>
+</html>
